@@ -479,13 +479,14 @@
           } catch {
             const field = document.createElement("textarea");
             field.value = email;
+            field.setAttribute("readonly", "");
             field.style.position = "fixed";
             field.style.opacity = "0";
             document.body.appendChild(field);
             field.select();
-            document.execCommand("copy");
+            const copied = document.execCommand("copy");
             field.remove();
-            label.textContent = "Copied!";
+            label.textContent = copied ? "Copied!" : "Copy failed";
           }
           setTimeout(() => (label.textContent = "Copy email"), 1800);
         });
